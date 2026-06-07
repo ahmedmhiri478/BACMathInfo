@@ -1,0 +1,9 @@
+name: Build iOS App
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build App
+        run: xcodebuild -project *.xcodeproj -scheme $(basename *.xcodeproj .xcodeproj) -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO
